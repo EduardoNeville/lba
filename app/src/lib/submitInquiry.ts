@@ -17,8 +17,11 @@ export async function submitInquiry(input: InquiryInput): Promise<void> {
   try {
     const { addDoc, collection, getFirestore, serverTimestamp } = await import('firebase/firestore')
     const db = firestoreDb ? getFirestore(getApp(), firestoreDb) : getFirestore(getApp())
+    // Firestore rejects documents holding `undefined`, and the form sends every optional
+    // field as `|| undefined` — without this, a blank phone number fails the whole enquiry.
+    const fields = Object.fromEntries(Object.entries(input).filter(([, value]) => value !== undefined))
     await addDoc(collection(db, 'inquiries'), {
-      ...input,
+      ...fields,
       consent: true,
       createdAt: serverTimestamp(),
     })
