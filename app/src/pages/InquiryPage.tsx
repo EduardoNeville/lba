@@ -4,6 +4,7 @@ import { Container } from "../components/ui/Container";
 import { Field } from "../components/ui/Field";
 import { Icon } from "../components/ui/icons";
 import { submitInquiry, InquiryError } from "../lib/submitInquiry";
+import { track } from "../lib/analytics";
 import { useLang } from "../lib/lang";
 import { form as formEn, aside as asideEn } from "../data/locales/en";
 import { form as formFr, aside as asideFr } from "../data/locales/fr";
@@ -132,6 +133,8 @@ function InquiryForm() {
       setFormState(initial);
       setStatus("idle");
       setSubmitted(true);
+      // The one conversion on the site: no form contents, just the event.
+      track("generate_lead", { method: "inquiry_form" });
     } catch (err) {
       setError(err instanceof InquiryError ? err.message : form.errorGeneric);
       setStatus("idle");

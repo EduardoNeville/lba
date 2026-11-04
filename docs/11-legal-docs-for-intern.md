@@ -23,7 +23,10 @@ sections 1:1 into the page, so keep every heading.
 - **What happens to it:** enquiries are stored (Firestore database) with a
   timestamp, read by partners only, used solely to respond; never shared,
   never sold, never added to mailing lists.
-- **Cookies/analytics:** the site sets **no cookies** and runs **no analytics**.
+- **Cookies/analytics:** the site sets **no cookies**. It runs cookieless,
+  consent-free Google Analytics 4 — no browser storage, consent defaults denied —
+  so no cookie banner is required. Only aggregate page views, sessions and utm_*
+  campaign data are recorded; no user-level profiles, no remarketing.
 - **Jurisdiction:** the firm operates in Spain (Marbella). GDPR applies to EU
   residents.
 - **Engagement rule:** submitting an enquiry does not create a
