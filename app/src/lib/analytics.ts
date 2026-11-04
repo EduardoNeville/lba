@@ -12,11 +12,11 @@ let analytics: Analytics | null = null
 const queued: Array<() => void> = []
 
 /**
- * Cookieless GA4: no cookies, no browser storage, consent defaults denied — which is
- * what the privacy policy promises ("we do not use cookies"), so no banner is needed.
- * Page views, sessions, referrers and utm_* campaigns are still recorded in aggregate;
- * user-level reports, cross-session journeys and remarketing are not. Add a consent
- * banner and drop both guards before any of that is needed.
+ * Cookieless GA4: consent defaults denied and no GA4 storage, so the privacy policy's
+ * "no cookies" holds and no banner is needed. Page views, sessions, referrers and utm_*
+ * campaigns are still recorded in aggregate; user-level reports and remarketing are not.
+ * Firebase Installations does keep a pseudonymous id in IndexedDB (not a cookie) — switch
+ * to plain gtag.js if legal review says even that needs consent.
  */
 export async function initAnalytics() {
   if (!isLiveHost(window.location.hostname) || !(await isSupported())) return
