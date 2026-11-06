@@ -26,12 +26,37 @@ export async function initAnalytics() {
   // default), with the full URL in page_location — so utm_* on a campaign link is attributed
   // and the router has nothing to log. Don't add a manual page_view without turning that off.
   analytics = initializeAnalytics(getApp(), { config: { client_storage: 'none' } })
+  watchContactLinks()
   queued.splice(0).forEach((run) => run())
 }
 
 /** Custom GA4 event, e.g. track('generate_lead', { method: 'enquiry-form' }). */
 export function track(name: string, params: Record<string, unknown> = {}) {
-  const run = () => { if (analytics) logEvent(analytics, name, params) }
+  // The site is trilingual: GA4's built-in `language` is the browser locale, which
+  // mislabels a French speaker reading the Spanish page.
+  const payload = { page_language: document.documentElement.lang || 'en', ...params }
+  const run = () => { if (analytics) logEvent(analytics, name, payload) }
   if (analytics) run()
   else queued.push(run)
+}
+
+// WhatsApp, phone and email are lead paths that never reach the form, and enhanced
+// measurement does not see `tel:`/`mailto:` navigations.
+function watchContactLinks() {
+  document.addEventListener(
+    'click',
+    (event) => {
+      const anchor = (event.target as Element | null)?.closest?.('a[href]')
+      const href = anchor?.getAttribute('href') ?? ''
+      const method = href.startsWith('tel:')
+        ? 'tel'
+        : href.startsWith('mailto:')
+          ? 'mailto'
+          : href.includes('wa.me')
+            ? 'whatsapp'
+            : null
+      if (method) track('contact_click', { method })
+    },
+    true,
+  )
 }

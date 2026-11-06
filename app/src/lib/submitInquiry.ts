@@ -1,4 +1,5 @@
 import { getApp, firestoreDb } from './firebase'
+import { reportError } from './observability'
 
 export interface InquiryInput {
   interest: string
@@ -25,7 +26,9 @@ export async function submitInquiry(input: InquiryInput): Promise<void> {
       consent: true,
       createdAt: serverTimestamp(),
     })
-  } catch {
+  } catch (error) {
+    // Swallowed until now: the form shows a generic message and nobody hears about it.
+    reportError(error, { where: 'submitInquiry' })
     throw new InquiryError('We could not send your enquiry right now. Please try again in a moment.')
   }
 }

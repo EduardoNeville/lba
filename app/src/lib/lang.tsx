@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useState } from 'react'
+import { track } from './analytics'
 
 export type Lang = 'en' | 'fr' | 'es'
 
@@ -28,7 +29,19 @@ export function LangProvider({ children }: { children: React.ReactNode }) {
     document.documentElement.lang = lang
   }, [lang])
 
-  return <Ctx.Provider value={{ lang, setLang }}>{children}</Ctx.Provider>
+  return (
+    <Ctx.Provider
+      value={{
+        lang,
+        setLang: (next) => {
+          if (next !== lang) track('language_switch', { from: lang, to: next })
+          setLang(next)
+        },
+      }}
+    >
+      {children}
+    </Ctx.Provider>
+  )
 }
 
 export function useLang() {
