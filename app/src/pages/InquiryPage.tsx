@@ -118,6 +118,9 @@ function InquiryForm() {
     const hasError = Object.values(errors).some(Boolean);
     if (hasError) {
       setStatus("error");
+      // Which field blocked the send — the cheapest conversion-rate signal there is.
+      const field = Object.entries(errors).find(([, message]) => message)?.[0] ?? "unknown";
+      track("form_error", { error_type: "validation", field_name: field });
       return;
     }
     setStatus("submitting");
@@ -136,6 +139,7 @@ function InquiryForm() {
       // The one conversion on the site: no form contents, just the event.
       track("generate_lead", { method: "inquiry_form" });
     } catch (err) {
+      track("form_error", { error_type: "submit" });
       setError(err instanceof InquiryError ? err.message : form.errorGeneric);
       setStatus("idle");
     }
