@@ -23,11 +23,13 @@ sections 1:1 into the page, so keep every heading.
 - **What happens to it:** enquiries are stored (Firestore database) with a
   timestamp, read by partners only, used solely to respond; never shared,
   never sold, never added to mailing lists.
-- **Cookies/analytics:** the site sets **no cookies**. It runs Google Analytics 4
-  in cookieless, consent-free mode — consent defaults denied, no analytics cookies
-  or storage — so no cookie banner is required. Firebase keeps one pseudonymous
-  installation id in IndexedDB (not a cookie). Only aggregate page views, sessions
-  and utm_* campaign data are reported: no user-level profiles, no remarketing.
+- **Cookies/analytics:** the site shows a cookie banner. Google Analytics 4 loads only
+  after the visitor clicks **Accept analytics**; analytics cookies (`_ga`, `_ga_…`) are
+  then set, and no advertising/personalisation cookies are ever used. If the visitor
+  declines (or ignores the banner), the analytics script is not loaded and no analytics
+  cookies are set. The choice is stored in the browser's local storage, and the footer's
+  "Cookie settings" link lets visitors change or withdraw it. Only aggregate page views,
+  sessions and utm_* campaign data are reported: no user-level profiles, no remarketing.
 - **Jurisdiction:** the firm operates in Spain (Marbella). GDPR applies to EU
   residents.
 - **Engagement rule:** submitting an enquiry does not create a
@@ -56,8 +58,9 @@ The page shows the title, a "Last updated:" line, a short intro, then each secti
 ### 2. Information we collect
 
 > PLACEHOLDER — list the form fields actually collected (name, email, phone
-> (optional), country (optional), area of interest, message), state that the
-> site uses no cookies, and that personal data is never sold or rented.
+> (optional), country (optional), area of interest, message), explain the cookie
+> banner (Google Analytics cookies set only after acceptance, never advertising
+> cookies), and state that personal data is never sold or rented.
 
 ### 3. How we use your information
 
@@ -142,5 +145,5 @@ Meta title (auto-generated): "Terms & Conditions — Legal Boutique Advisers"
 ## Before you return it
 
 - [ ] All placeholders replaced; nothing marked "PLACEHOLDER" left in.
-- [ ] Facts above match the live site (form fields, no cookies, contact details).
+- [ ] Facts above match the live site (form fields, cookie banner, contact details).
 - [ ] Read by the firm / its counsel before we put it live.
