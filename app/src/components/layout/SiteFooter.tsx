@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom'
 import { FOOTER_INFO, FOOTER_SERVICES } from '../../data/navigation'
+import { openConsentSettings } from '../../lib/analytics'
 import { useLang } from '../../lib/lang'
-import { useFooter, FOOTER_NAV_KEYS, useNav } from '../../lib/nav'
+import { useFooter, FOOTER_NAV_KEYS, useNav, useUi } from '../../lib/nav'
 import { Icon } from '../ui/icons'
 
 const SOCIALS = [
@@ -17,6 +18,7 @@ export function SiteFooter() {
   const { lang, setLang } = useLang()
   const footer = useFooter()
   const nav = useNav()
+  const ui = useUi()
   // WhatsApp opens with the enquirer's message already written, in the language they
   // are reading, so the first thing the office sees is what they want.
   const socials = [
@@ -129,12 +131,15 @@ export function SiteFooter() {
       <div className="border-t border-cream/20">
         <div className="mx-auto flex w-full max-w-[1200px] flex-col justify-between gap-2 px-6 py-6 text-[10px] uppercase tracking-[0.2em] text-cream/60 md:flex-row md:px-10">
           <p>{footer.rights}</p>
-          <p className="flex gap-4">
+          <p className="flex flex-wrap items-center gap-4">
             {FOOTER_NAV_KEYS.map((k) => (
               <Link key={k} to={nav.find((n) => n.key === k)?.to ?? '/'} className="transition-colors hover:text-cream">
                 {nav.find((n) => n.key === k)?.label ?? k}
               </Link>
             ))}
+            <button type="button" onClick={openConsentSettings} className="transition-colors hover:text-cream">
+              {ui.cookieSettings}
+            </button>
           </p>
         </div>
       </div>

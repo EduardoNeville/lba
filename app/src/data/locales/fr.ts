@@ -62,6 +62,12 @@ export const ui: typeof UiEn = {
   viewResidence: "Voir la résidence",
   explore: "Explorer",
   privateEnquiry: "Faire une demande privée",
+  cookieSettings: "Paramètres des cookies",
+  consentText:
+    "Nous utilisons Google Analytics pour comprendre comment notre site est utilisé. Les cookies analytiques ne sont installés que si vous les acceptez.",
+  consentPrivacy: "Politique de confidentialité",
+  consentDecline: "Refuser",
+  consentAccept: "Accepter l'analyse",
 };
 
 export const form: typeof FormEn = {

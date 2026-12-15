@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect } from 'react'
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom'
 import { SiteHeader } from './components/layout/SiteHeader'
 import { SiteFooter } from './components/layout/SiteFooter'
+import { ConsentBanner } from './components/layout/ConsentBanner'
 import { RouteFallback, RoutePendingProvider } from './components/layout/RoutePending'
 import { RouteVeil } from './components/layout/RouteVeil'
 import { LangProvider } from './lib/lang'
@@ -19,6 +20,7 @@ import { BlogPostPage } from './pages/BlogPostPage'
 
 import { NotFoundPage } from './pages/NotFoundPage'
 import { LegalDocPage } from './pages/LegalDocPage'
+import { pageView } from './lib/analytics'
 import { setPageMeta } from './lib/seo'
 import { privacyDoc, termsDoc } from './data/legalDocs'
 
@@ -78,7 +80,7 @@ const ROUTE_META: Record<string, { title: string; description?: string }> = {
 }
 
 function ApplyMeta() {
-  const { pathname } = useLocation()
+  const { pathname, search } = useLocation()
   useEffect(() => {
     // Exact route first, then the longest registered prefix: /property/residences/villa-x
     // resolves to the residences entry, whose page then sets its own title once loaded.
@@ -87,7 +89,8 @@ function ApplyMeta() {
       .sort((a, b) => b.length - a.length)[0]
     const m = ROUTE_META[pathname] ?? (prefix ? ROUTE_META[prefix] : ROUTE_META['/'])
     setPageMeta(m.title, m.description)
-  }, [pathname])
+    pageView()
+  }, [pathname, search])
   return null
 }
 
@@ -122,6 +125,7 @@ function App() {
             </Suspense>
           </main>
           <SiteFooter />
+          <ConsentBanner />
           <RouteVeil />
         </RoutePendingProvider>
       </BrowserRouter>
