@@ -1,7 +1,6 @@
 import type { CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
 import { residences } from '../../data/residences'
-import { availabilityLabel } from '../residences/meta'
 
 const ARROW_PATH = 'M9 5V7H15.59L4 18.59L5.41 20L17 8.41V15H19V5H9Z'
 const FEATURED = residences
@@ -54,7 +53,6 @@ export default function KobuResidences() {
                       : residence.area}
                   </p>
                 </div>
-                <span className="kh-chip">{availabilityLabel(residence.availability)}</span>
               </div>
             </Link>
           ))}
