@@ -1,0 +1,10 @@
+node_modules
+dist
+.git
+.gitignore
+*.md
+docs
+.pi
+.env
+data
+server

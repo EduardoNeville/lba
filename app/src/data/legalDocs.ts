@@ -31,7 +31,15 @@ export const privacyDoc: LegalDoc = {
     {
       heading: "Information we collect",
       body: [
-        "When you use the enquiry form we collect the details you submit: your name, email address, phone number (optional), country of residence (optional), the area of interest and your message. We do not use cookies and we do not sell or rent personal information to anyone.",
+        "When you use the enquiry form we collect the details you submit: your name, email address, phone number (optional), country of residence (optional), the area of interest and your message. We do not sell or rent personal information to anyone.",
+      ],
+    },
+    {
+      heading: "Cookies and analytics",
+      body: [
+        "We use Google Analytics 4 to understand, in aggregate, how the website is used. Analytics cookies are set only if you accept them in the cookie banner; advertising and personalisation cookies are never used.",
+        "If you decline the banner, no analytics cookies are set and the Google Analytics script is not loaded. Your choice is stored in your browser's local storage so we do not ask again.",
+        "You can change or withdraw your choice at any time using the \"Cookie settings\" link in the footer.",
       ],
     },
     {

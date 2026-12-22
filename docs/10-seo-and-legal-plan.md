@@ -83,7 +83,7 @@ consent checkbox links to /privacy (all 3 locales), alt text on blog covers,
 `loading="lazy"` on below-fold images. Build passes; linkinator: 0 broken links
 across all 10 routes.
 
-Deferred: cookie banner (no cookies on site), FAQ (no demand), WebP conversion
+Done later: cookie banner (now consent-gates GA4); deferred: FAQ (no demand), WebP conversion
 (images already ≤425KB JPEG), Firestore emulator form test (no JVM here —
 manual: run `firebase emulators:start`, submit form, check `inquiries` doc).
 

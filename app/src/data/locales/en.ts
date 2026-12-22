@@ -48,6 +48,12 @@ export const ui = {
   viewResidence: "View residence",
   explore: "Explore",
   privateEnquiry: "Make a private enquiry",
+  cookieSettings: "Cookie settings",
+  consentText:
+    "We use Google Analytics to understand how our website is used. Analytics cookies are set only if you accept them.",
+  consentPrivacy: "Privacy Policy",
+  consentDecline: "Decline",
+  consentAccept: "Accept analytics",
 };
 
 export const form = {

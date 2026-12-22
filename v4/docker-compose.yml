@@ -1,0 +1,67 @@
+# lba-v4 behind the deepblue-flux Traefik hub.
+# Public URL: https://lba-dev.eduardoneville.com
+# Cloudflare tunnel -> traefik:80 -> this container over proxy-net.
+# No host ports are published: Traefik is the only ingress.
+name: lba-v4
+
+services:
+  lba-api:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    image: lba-api:local
+    container_name: lba-api
+    restart: unless-stopped
+    environment:
+      DATA_DIR: /app/data
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@legalboutiqueadvisers.com}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?set ADMIN_PASSWORD in .env}
+      SESSION_SECRET: ${SESSION_SECRET:?set SESSION_SECRET in .env}
+      PORT: "3000"
+    volumes:
+      - ./data:/app/data
+    networks:
+      - internal
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:3000/api/health').then((r)=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))",
+        ]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+
+  lba-v4:
+    build:
+      context: .
+    image: lba-v4:local
+    container_name: lba-v4-web
+    restart: unless-stopped
+    networks:
+      - proxy-net
+      - internal
+    depends_on:
+      lba-api:
+        condition: service_healthy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.lba-v4.rule=Host(`lba-dev.eduardoneville.com`)"
+      - "traefik.http.routers.lba-v4.entrypoints=web"
+      - "traefik.http.services.lba-v4.loadbalancer.server.port=80"
+      - "traefik.docker.network=proxy-net"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1/"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+
+networks:
+  proxy-net:
+    external: true
+  internal:
+    driver: bridge

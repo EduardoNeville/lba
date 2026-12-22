@@ -7,7 +7,8 @@ console access can finish. Ordered by value per minute of setup.
 
 | Thing | Where it lives |
 |---|---|
-| GA4 page views, cookieless, UTM-ready | `app/src/lib/analytics.ts`, `app/src/lib/firebase.ts` |
+| Cookie consent banner + "Cookie settings" footer link | `app/src/components/layout/ConsentBanner.tsx`, `app/src/lib/analytics.ts` |
+| GA4 page views (consent-gated, UTM-ready, SPA route changes included) | `app/src/lib/analytics.ts`, `app/src/lib/firebase.ts`, `app/src/App.tsx` |
 | `generate_lead` on a confirmed enquiry | `app/src/pages/InquiryPage.tsx` |
 | `contact_click` (WhatsApp / tel / mailto) | delegated listener in `app/src/lib/analytics.ts` |
 | `form_error` (validation + submit failures) | `app/src/pages/InquiryPage.tsx` |
@@ -68,26 +69,29 @@ with no DSN, it is not in the bundle at all.
 
 ## 4. GA4 console settings (10 min, cannot be scripted)
 
-- **Admin → Events → `generate_lead` → Mark as key event.** Without this it is just an event.
-- **Admin → Custom definitions → create event-scoped dimensions** for the parameters in use:
-  `page_language`, `method`, `error_type`, `field_name`, `page_path`. They take 24–48 h.
+- **Admin → Data display → Events → star `generate_lead`** (or `+ Create event` with that exact
+  name and "Mark as key event" if it hasn't arrived yet). Without this it is just an event.
+- **Admin → Data display → Custom definitions → Custom dimensions → Create custom dimensions**,
+  scope **Event**, for the parameters in use: `page_language`, `method`, `error_type`,
+  `field_name`. Type the parameter name into the Event parameter field: it is free text, and
+  the suggestions only list parameters GA has already received from accepted visitors. Do not
+  create one for `page_path`: GA4's built-in Page path / Page location already captures the
+  URL on every event. They take 24–48 h.
 - **Admin → Data settings → Data retention → 14 months.**
 - **Admin → Data streams → Enhanced measurement → Page views → "Page changes based on
-  browser history events" must stay ON** — that is what counts SPA route changes. Do not add
-  a manual `page_view`; `send_page_view:false` does not suppress history page views and you
-  will double count.
+  browser history events" must stay OFF** — the app logs every `page_view` itself (with
+  `send_page_view:false`). Leaving it ON double counts every SPA route change.
 - Leave **Google Signals, audiences, remarketing and predictive metrics off** — empty at this
   volume and they add consent exposure.
 
 ### Watch this first
 
-The site runs GA4 with `analytics_storage: 'denied'`. Google documents that cookieless pings
-are stripped of client/session IDs and that modelled reporting needs ≥1,000 denied events/day
-for 7 days — this site sees ~20–50/day, so it will never qualify. Expect the **Events report
-and Realtime to work, user-level/retention reports not to**. If page views show in Realtime but
-not in the Pages report, that is the consent mode, not a broken tag: the choice is then a
-consent banner, or dropping the `denied` default (the profile test wrote no `_ga` cookie even
-so, but that flag is undocumented in GA4 and should not be relied on legally).
+The site uses basic consent mode: GA4 (gtag.js, Firebase Installations and all cookies) loads
+only after the visitor clicks **Accept analytics** in the banner. Declining or ignoring it
+loads no tag at all, so those visits never appear in GA4. Reports therefore show accepted
+visitors only — treat them as a floor. The previous denied-default setup sent cookieless pings
+that GA4 withheld from reports (behavioural modelling needs ≥1,000 daily consenting users,
+which this site never reaches).
 
 ## 5. Deliberately not enabled
 
@@ -101,7 +105,10 @@ so, but that flag is undocumented in GA4 and should not be relied on legally).
 
 ## Verify after deploying the next build
 
-1. GA4 → Realtime: `page_view` on `/`, `contact_click` after tapping the footer WhatsApp link,
-   `language_switch` after changing FR/ES, `form_error` after submitting the form empty.
+1. GA4 → Realtime: accept the cookie banner, then check `page_view` on `/`, a second
+   `page_view` after navigating to `/about`, `contact_click` after tapping the footer WhatsApp
+   link, `language_switch` after changing FR/ES, `form_error` after submitting the form empty.
+   After **Decline** (or with a fresh profile ignoring the banner), no `googletagmanager`
+   request and no `_ga` cookie should appear.
 2. Cloud Monitoring → Uptime: both checks green.
 3. Accept the notification-channel verification email Google just sent, otherwise alerts go nowhere.
