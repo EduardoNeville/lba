@@ -6,7 +6,7 @@
   --kh-warm: #f9f5f1;
   --kh-fg: #4a1d1a;
   --kh-soft: #6d2a24;
-  --kh-muted: #9e9e9e;
+  --kh-muted: #6d2a24;
   --kh-meta: #6d2a24;
   --kh-border: #4a1d1a;
   --kh-muted-bg: #f4f4f4;
@@ -28,7 +28,7 @@ html[data-theme='dark'] .kobu-page {
   --kh-warm: #000000;
   --kh-fg: #fffcf9;
   --kh-soft: #dcdce1;
-  --kh-muted: #9e9e9e;
+  --kh-muted: #c08a7c;
   --kh-meta: #f5f2ef;
   --kh-border: #fffcf92e;
   --kh-muted-bg: #28282e;
