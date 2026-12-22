@@ -60,7 +60,6 @@
   display: grid;
   gap: 0;
   margin-top: 44px;
-  border-top: 1px solid var(--kh-border);
 }
 
 .kh-situations__ticker {
