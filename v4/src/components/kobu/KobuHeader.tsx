@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import type { MouseEvent } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { scrollToElement, scrollToTop } from '../../motion/scroll'
+import logoMarkRaw from '../../assets/logo-lba-mark.svg?raw'
 import KobuMenu from './KobuMenu'
 
 const NAV_LINKS = [
@@ -147,7 +148,11 @@ export default function KobuHeader() {
           </div>
 
           <Link className="kh-header__brand" to="/" aria-label="Legal Boutique Advisers, home" onClick={() => { if (location.pathname === '/') scrollToTop() }}>
-            <img src="/img/logo-lba.png" width="420" height="134" alt="Legal Boutique Advisers" />
+            <span
+              className="kh-header__brand-mark"
+              aria-hidden="true"
+              dangerouslySetInnerHTML={{ __html: logoMarkRaw }}
+            />
           </Link>
 
           <div className="kh-header__right">

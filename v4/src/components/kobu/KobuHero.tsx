@@ -178,7 +178,6 @@ export default function KobuHero() {
             <p className="kh-mono kh-hero__meta">{service.meta}</p>
             <p className="kh-hero__blurb">{slide.blurb}</p>
           </div>
-          <span className="kh-chip">Advised by LBA</span>
         </div>
       </div>
     </section>

@@ -94,14 +94,16 @@
   opacity: 0.6;
 }
 
-.kh-header__brand img {
+.kh-header__brand-mark {
+  display: inline-flex;
+  align-items: center;
+}
+
+.kh-header__brand-mark svg {
   display: block;
   height: 26px;
   width: auto;
-}
-
-html[data-theme='dark'] .kh-header__brand img {
-  filter: invert(1);
+  color: var(--kh-fg);
 }
 
 .kh-header__right {

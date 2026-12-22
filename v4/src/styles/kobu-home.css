@@ -334,11 +334,6 @@
   line-height: 1.55;
 }
 
-.kh-hero__caption .kh-chip {
-  margin-top: 6px;
-  margin-left: auto;
-}
-
 /* Intro */
 
 .kh-home .kh-intro .kh-container {
@@ -496,11 +491,6 @@
   font-size: 12px;
   font-weight: 500;
   line-height: 1.4;
-}
-
-.kh-svc-card .kh-chip {
-  flex: none;
-  margin-top: 2px;
 }
 
 .kh-svc-card:hover .kh-svc-card__title {

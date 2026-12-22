@@ -58,7 +58,6 @@ export default function KobuServices() {
                   </h3>
                   <p className="kh-mono kh-svc-card__meta">{item.meta}</p>
                 </div>
-                <span className="kh-chip">Advised by LBA</span>
               </div>
             </article>
           ))}
