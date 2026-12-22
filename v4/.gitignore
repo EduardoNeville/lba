@@ -1,0 +1,11 @@
+node_modules/
+dist/
+data/enquiries.json
+data/uploads/
+
+# Recovery provenance kept out of the merged site tree
+_evidence/
+FINDINGS.md
+MANIFEST.tsv
+RECOVERY_MATRIX.tsv
+/assets/

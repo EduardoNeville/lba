@@ -1,0 +1,7 @@
+/* Residences pages scoped hooks. Full page styles live in styles/pages.css. */
+.res-page {
+  position: relative;
+}
+.residence-page {
+  position: relative;
+}

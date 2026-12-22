@@ -1,0 +1,11 @@
+/* Landing hero supporting hooks. Main hero styles live in styles/site.css. */
+.hero .hero__a11y {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

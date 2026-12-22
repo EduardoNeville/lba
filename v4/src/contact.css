@@ -1,0 +1,4 @@
+/* Contact page scoped hooks. Full page styles live in styles/pages.css. */
+.contact-page {
+  position: relative;
+}

@@ -1,0 +1,131 @@
+/* Animated logo artwork. Geometry comes from src/assets/logoParts.ts; this file
+   only moves the glyph groups and reveals the full-outline stroke path. */
+
+.lba-anim {
+  --lba-stagger: 34ms;
+  --lba-ease: cubic-bezier(0.2, 0, 0, 1);
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.lba-anim[data-mark-only='true'] {
+  --lba-stagger: 80ms;
+}
+
+.lba-glyph {
+  transform: translateX(var(--lba-dx, 0px));
+  transition: transform 600ms var(--lba-ease);
+}
+
+.lba-glyph__body {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
+.lba-glyph__fill {
+  fill: currentColor;
+  opacity: 1;
+}
+
+.lba-glyph__stroke {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  vector-effect: non-scaling-stroke;
+  opacity: 0;
+}
+
+.lba-anim--rest .lba-glyph__stroke {
+  display: none;
+}
+
+.lba-anim--draw .lba-glyph__stroke {
+  display: block;
+  opacity: 1;
+  animation: lba-glyph-stroke-draw 560ms var(--lba-ease) both;
+  animation-delay: calc(var(--lba-index, 0) * var(--lba-stagger));
+}
+
+.lba-anim--draw .lba-glyph__fill {
+  animation: lba-glyph-fill-in 360ms var(--lba-ease) both;
+  animation-delay: calc(var(--lba-index, 0) * var(--lba-stagger) + 420ms);
+}
+
+.lba-anim--entrance .lba-glyph__body {
+  animation: lba-glyph-entrance 640ms var(--lba-ease) both;
+  animation-delay: calc(var(--lba-index, 0) * var(--lba-stagger));
+}
+
+.lba-anim--bounce .lba-glyph__body {
+  animation: lba-glyph-bounce 720ms var(--lba-ease) both;
+  animation-delay: calc(var(--lba-index, 0) * var(--lba-stagger) + 80ms);
+}
+
+@keyframes lba-glyph-stroke-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes lba-glyph-fill-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes lba-glyph-entrance {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes lba-glyph-bounce {
+  0% {
+    transform: translateY(0);
+  }
+  32% {
+    transform: translateY(-16px);
+  }
+  62% {
+    transform: translateY(0);
+  }
+  82% {
+    transform: translateY(-5px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lba-anim,
+  .lba-anim * {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .lba-anim .lba-glyph__stroke {
+    display: none;
+  }
+
+  .lba-anim .lba-glyph__fill {
+    opacity: 1;
+  }
+}

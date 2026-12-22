@@ -1,0 +1,44 @@
+.ticker {
+  --accent: var(--metal);
+}
+
+.ticker[data-ready='true'] .ticker__track {
+  will-change: transform;
+}
+
+@keyframes ticker {
+  to {
+    transform: translate3d(calc(-50% - var(--gap, 14px) / 2), 0, 0);
+  }
+}
+
+.ticker__track {
+  animation: ticker var(--loop, 90s) linear infinite;
+}
+
+.ticker--reverse .ticker__track {
+  animation-direction: reverse;
+}
+
+.ticker--paused .ticker__track {
+  animation-play-state: paused;
+}
+
+.ticker--idle .ticker__track {
+  animation-play-state: paused;
+}
+
+:where(html:not(.touch):not(.scrolling)) .ticker:hover .ticker__track,
+.ticker:focus-within .ticker__track {
+  animation-play-state: paused;
+}
+
+.case__more {
+  border-bottom-color: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker__track {
+    animation: none !important;
+  }
+}

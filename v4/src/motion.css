@@ -1,0 +1,26 @@
+/* Motion fallbacks and supporting utilities for pages outside the landing page. */
+[data-reveal='photo'] {
+  overflow: hidden;
+}
+.photo > img[data-parallax] {
+  will-change: translate;
+}
+.photo img {
+  transition: transform 1.2s var(--ease-out), filter 0.65s var(--ease-out);
+}
+[data-reveal].seen {
+  visibility: visible;
+}
+@media (prefers-reduced-motion: reduce) {
+  .photo > img[data-parallax] {
+    translate: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    visibility: visible !important;
+  }
+}

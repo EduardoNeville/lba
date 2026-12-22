@@ -1,0 +1,15 @@
+@tailwind utilities;
+
+.panel-drawer {
+  z-index: 120;
+}
+
+.panel__body {
+  min-height: 100%;
+}
+
+.panel__who img {
+  width: 60px;
+  height: 72px;
+  object-fit: cover;
+}

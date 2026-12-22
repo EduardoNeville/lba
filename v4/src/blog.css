@@ -1,0 +1,4 @@
+/* Journal page scoped hooks. Full page styles live in styles/pages.css. */
+.blog-page {
+  position: relative;
+}
